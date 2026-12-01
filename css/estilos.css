@@ -1,0 +1,264 @@
+/* Estilos generales de la capa de presentacion CITEP - Purdy Motor S.A. */
+
+:root {
+  --purdy-red: #EB0A1E;
+  --purdy-red-dark: #C80819;
+  --purdy-charcoal: #18181B;
+  --purdy-bg: #F4F5F7;
+  --purdy-surface: #FFFFFF;
+  --purdy-text: #1F2937;
+  --purdy-muted: #6B7280;
+  --purdy-border: #E5E7EB;
+  --purdy-green: #16A34A;
+  --purdy-amber: #D97706;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: var(--purdy-text);
+  background-color: var(--purdy-bg);
+}
+
+h1, .page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--purdy-charcoal);
+  margin-bottom: 0;
+}
+
+h2, h3, .section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--purdy-text);
+}
+
+a {
+  color: var(--purdy-red);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--purdy-red-dark);
+  text-decoration: underline;
+}
+
+.mono {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 14px;
+}
+
+/* Botones corporativos */
+.btn-purdy {
+  background-color: var(--purdy-red);
+  border-color: var(--purdy-red);
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.btn-purdy:hover,
+.btn-purdy:focus {
+  background-color: var(--purdy-red-dark);
+  border-color: var(--purdy-red-dark);
+  color: #FFFFFF;
+}
+
+.btn-outline-purdy {
+  border-color: var(--purdy-red);
+  color: var(--purdy-red);
+  font-weight: 500;
+}
+
+.btn-outline-purdy:hover {
+  background-color: var(--purdy-red);
+  color: #FFFFFF;
+}
+
+/* Estados semanticos */
+.badge-stock {
+  background-color: #DCFCE7;
+  color: #15803D;
+  font-weight: 600;
+}
+
+.badge-transito {
+  background-color: #FEF3C7;
+  color: #B45309;
+  font-weight: 600;
+}
+
+.badge-alerta {
+  background-color: #FEE2E2;
+  color: #B91C1C;
+  font-weight: 600;
+}
+
+.badge-neutro {
+  background-color: #E5E7EB;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* Layout principal con barra lateral */
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background-color: var(--purdy-charcoal);
+  color: #E4E4E7;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  padding: 18px 20px;
+  border-bottom: 1px solid #27272A;
+}
+
+.sidebar-brand-title {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.sidebar-brand-accent {
+  color: var(--purdy-red);
+}
+
+.sidebar-nav {
+  padding: 12px 10px;
+  flex-grow: 1;
+}
+
+.sidebar-nav .nav-link {
+  color: #D4D4D8;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.sidebar-nav .nav-link i {
+  font-size: 17px;
+}
+
+.sidebar-nav .nav-link:hover {
+  background-color: #27272A;
+  color: #FFFFFF;
+}
+
+.sidebar-nav .nav-link.active {
+  background-color: var(--purdy-red);
+  color: #FFFFFF;
+}
+
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid #27272A;
+  font-size: 12px;
+  color: #A1A1AA;
+}
+
+.main-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  background-color: var(--purdy-surface);
+  border-bottom: 1px solid var(--purdy-border);
+  padding: 12px 24px;
+}
+
+.content-body {
+  padding: 20px 24px 32px;
+}
+
+/* Tarjetas y tablas */
+.card {
+  background-color: var(--purdy-surface);
+  border: 1px solid var(--purdy-border);
+  border-radius: 8px;
+}
+
+.card-header {
+  background-color: var(--purdy-surface);
+  border-bottom: 1px solid var(--purdy-border);
+  padding: 12px 16px;
+}
+
+.table th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--purdy-muted);
+  font-weight: 600;
+  background-color: #F9FAFB;
+}
+
+.table td {
+  vertical-align: middle;
+}
+
+.nav-tabs .nav-link {
+  color: var(--purdy-muted);
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--purdy-red);
+  font-weight: 600;
+  border-bottom: 2px solid var(--purdy-red);
+}
+
+/* Pantalla de acceso */
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--purdy-bg);
+  padding: 24px;
+}
+
+.login-card {
+  max-width: 920px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--purdy-border);
+  background-color: var(--purdy-surface);
+}
+
+.login-panel-dark {
+  background-color: var(--purdy-charcoal);
+  color: #FFFFFF;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--purdy-red);
+  box-shadow: 0 0 0 0.2rem rgba(235, 10, 30, 0.15);
+}
+
+@media (max-width: 991.98px) {
+  .app-wrapper {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+  }
+}
