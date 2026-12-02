@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kits e Inventario | CITEP - Purdy Motor S.A.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Barra lateral -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-title">CITEP <span class="sidebar-brand-accent">Purdy</span></div>
+        <div class="small text-secondary">Gerencia de Repuestos</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="catalogo.html" class="nav-link">
+          <i class="bi bi-search"></i>Catálogo y VIN
+        </a>
+        <a href="kits_inventario.html" class="nav-link active">
+          <i class="bi bi-tools"></i>Kits e Inventario
+        </a>
+        <a href="cotizador.html" class="nav-link">
+          <i class="bi bi-file-earmark-pdf"></i>Cotizador y Caja
+        </a>
+        <a href="encomiendas.html" class="nav-link">
+          <i class="bi bi-truck"></i>Encomiendas y PWA
+        </a>
+        <a href="reportes.html" class="nav-link">
+          <i class="bi bi-bar-chart-line"></i>Reportes y Auditoría
+        </a>
+        <a href="usuarios.html" class="nav-link">
+          <i class="bi bi-shield-lock"></i>Usuarios y Roles
+        </a>
+        <hr class="border-secondary my-3">
+        <a href="rastreo.html" class="nav-link">
+          <i class="bi bi-box-seam"></i>Portal Público Cliente
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="fw-semibold text-white">Carlos Mendoza</div>
+        <div>Mostrador / Bodega · La Uruca</div>
+        <a href="index.html" class="text-secondary d-inline-block mt-2">
+          <i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión
+        </a>
+      </div>
+    </aside>
+
+    <!-- Area principal -->
+    <div class="main-area">
+      <header class="topbar d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <h1 class="page-title">Kits Preventivos y Verificador de Existencias</h1>
+          <div class="small text-muted">Sugerencia automática de combos, paquetes por kilometraje, stock CEDI/sucursales, reservas y traslados</div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalAjusteStock">
+            <i class="bi bi-sliders me-1"></i>Registrar Ajuste
+          </button>
+          <a href="cotizador.html" class="btn btn-purdy btn-sm">
+            <i class="bi bi-receipt me-1"></i>Ir a Proforma
+          </a>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <ul class="nav nav-tabs mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pane-kits" type="button" role="tab">
+              <i class="bi bi-tools me-1"></i>Kits Sugeridos y Kilometraje
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-existencias" type="button" role="tab">
+              <i class="bi bi-boxes me-1"></i>Existencias y Reservas
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-traslados" type="button" role="tab">
+              <i class="bi bi-arrow-left-right me-1"></i>Traslados y Ajustes (Bodega)
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-reglas-kits" type="button" role="tab">
+              <i class="bi bi-gear me-1"></i>Reglas de Kits (Admin)
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Tab 1: Sugerencia de kits + Paquetes por kilometraje (KIT-001, KIT-003) -->
+          <div class="tab-pane fade show active" id="pane-kits" role="tabpanel">
+            <div class="row g-3 mb-3">
+              <div class="col-lg-7">
+                <div class="card h-100">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">
+                      <i class="bi bi-tools text-danger me-2"></i>Kit Preventivo Sugerido por Pieza Seleccionada
+                    </span>
+                    <span class="badge badge-stock">Descuento combo: 8 %</span>
+                  </div>
+                  <div class="card-body">
+                    <p class="small text-muted mb-3">
+                      Al seleccionar la pieza principal <span class="mono fw-semibold text-dark">48068-0K041</span> (Brazo de Control Inferior Derecho · Hilux 2020), el sistema sugiere los componentes complementarios de desgaste:
+                    </p>
+
+                    <div class="list-group mb-3">
+                      <label class="list-group-item d-flex justify-content-between align-items-center">
+                        <div class="form-check mb-0">
+                          <input class="form-check-input" type="checkbox" checked>
+                          <span class="fw-semibold">Brazo de Control Inferior Derecho</span>
+                          <div class="small text-muted mono">48068-0K041 · Pieza principal (Stock: 14)</div>
+                        </div>
+                        <span class="mono fw-semibold">₡148,500</span>
+                      </label>
+                      <label class="list-group-item d-flex justify-content-between align-items-center">
+                        <div class="form-check mb-0">
+                          <input class="form-check-input" type="checkbox" checked>
+                          <span class="fw-semibold">Rótula de Suspensión Inferior</span>
+                          <div class="small text-muted mono">43330-09510 · Complementario (Stock: 22)</div>
+                        </div>
+                        <span class="mono fw-semibold">₡36,900</span>
+                      </label>
+                      <label class="list-group-item d-flex justify-content-between align-items-center">
+                        <div class="form-check mb-0">
+                          <input class="form-check-input" type="checkbox">
+                          <span class="fw-semibold">Buje Trasero de Brazo Inferior</span>
+                          <div class="small text-muted mono">48655-0K060 · <span class="text-warning fw-semibold">Sin stock en La Uruca (Disponible en CEDI: 6 uds)</span></div>
+                        </div>
+                        <span class="mono fw-semibold">₡18,200</span>
+                      </label>
+                    </div>
+
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                      <a href="cotizador.html" class="btn btn-outline-secondary btn-sm">
+                        Conservar solo pieza principal
+                      </a>
+                      <a href="cotizador.html" class="btn btn-purdy btn-sm">
+                        <i class="bi bi-check2-circle me-1"></i>Agregar seleccionados a Proforma
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paquetes por kilometraje (KIT-003) -->
+              <div class="col-lg-5">
+                <div class="card h-100">
+                  <div class="card-header fw-semibold">
+                    <i class="bi bi-speedometer2 text-danger me-2"></i>Paquetes Preventivos por Kilometraje
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-2 mb-3">
+                      <div class="col-7">
+                        <label class="form-label small fw-semibold text-muted">Modelo</label>
+                        <select class="form-select form-select-sm">
+                          <option selected>Toyota Hilux 2.8 GD-6</option>
+                          <option>Toyota Corolla 1.8</option>
+                          <option>Toyota RAV4 2.0</option>
+                          <option>Toyota Yaris 1.5</option>
+                        </select>
+                      </div>
+                      <div class="col-5">
+                        <label class="form-label small fw-semibold text-muted">Intervalo</label>
+                        <select class="form-select form-select-sm">
+                          <option>10,000 km</option>
+                          <option selected>40,000 km</option>
+                          <option>80,000 km</option>
+                          <option>100,000 km</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="border rounded p-3 bg-light mb-3">
+                      <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-semibold">Servicio Mayor 40,000 km</span>
+                        <span class="badge badge-stock">Completo en stock</span>
+                      </div>
+                      <ul class="small mb-2 ps-3">
+                        <li>Filtro de aceite OEM (<span class="mono">90915-YZZD4</span>)</li>
+                        <li>Filtro de combustible diésel (<span class="mono">23390-0L070</span>)</li>
+                        <li>Filtro de aire de motor (<span class="mono">17801-0L040</span>)</li>
+                        <li>Filtro de cabina A/C (<span class="mono">87139-0K060</span>)</li>
+                        <li>Aceite sintético 5W-30 (8 cuartos)</li>
+                      </ul>
+                      <div class="d-flex justify-content-between align-items-center border-top pt-2">
+                        <span class="small text-muted">Precio paquete (sin IVA)</span>
+                        <span class="mono fw-bold fs-6">₡119,400</span>
+                      </div>
+                    </div>
+
+                    <a href="cotizador.html" class="btn btn-purdy btn-sm w-100">
+                      <i class="bi bi-file-earmark-plus me-1"></i>Cotizar Paquete de 40,000 km
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Existencias Multi-sucursal y Reservas (INV-001, INV-002) -->
+          <div class="tab-pane fade" id="pane-existencias" role="tabpanel">
+            <div class="card mb-3">
+              <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span class="fw-semibold">Disponibilidad en Tiempo Real: CEDI Central y Sucursales Satélite</span>
+                <div class="input-group input-group-sm" style="max-width: 300px;">
+                  <input type="text" class="form-control mono" placeholder="Filtrar código OEM...">
+                  <button class="btn btn-dark" type="button"><i class="bi bi-search"></i></button>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Código OEM</th>
+                      <th>Repuesto</th>
+                      <th class="text-center">CEDI Central</th>
+                      <th class="text-center">La Uruca</th>
+                      <th class="text-center">Curridabat</th>
+                      <th class="text-center">San Carlos</th>
+                      <th>Plazo Traslado</th>
+                      <th class="text-end">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono fw-semibold">48068-0K041</td>
+                      <td>Brazo de Control Inferior Derecho</td>
+                      <td class="text-center"><span class="badge badge-stock">10</span></td>
+                      <td class="text-center"><span class="badge badge-stock">4</span></td>
+                      <td class="text-center"><span class="badge badge-neutro">0</span></td>
+                      <td class="text-center"><span class="badge badge-stock">2</span></td>
+                      <td>Inmediato en sucursal</td>
+                      <td class="text-end"><a href="cotizador.html" class="btn btn-sm btn-outline-purdy">Reservar</a></td>
+                    </tr>
+                    <tr>
+                      <td class="mono fw-semibold">48655-0K060</td>
+                      <td>Buje Trasero de Brazo Inferior</td>
+                      <td class="text-center"><span class="badge badge-stock">6</span></td>
+                      <td class="text-center"><span class="badge badge-alerta">0</span></td>
+                      <td class="text-center"><span class="badge badge-neutro">0</span></td>
+                      <td class="text-center"><span class="badge badge-neutro">0</span></td>
+                      <td>2 h desde CEDI</td>
+                      <td class="text-end"><button class="btn btn-sm btn-dark" data-bs-toggle="modal" data-bs-target="#modalTraslado">Solicitar traslado</button></td>
+                    </tr>
+                    <tr>
+                      <td class="mono fw-semibold">13568-09041</td>
+                      <td>Faja de Distribución Síncrona</td>
+                      <td class="text-center"><span class="badge badge-stock">18</span></td>
+                      <td class="text-center"><span class="badge badge-stock">5</span></td>
+                      <td class="text-center"><span class="badge badge-stock">3</span></td>
+                      <td class="text-center"><span class="badge badge-transito">1</span></td>
+                      <td>Mismo día (GAM)</td>
+                      <td class="text-end"><a href="cotizador.html" class="btn btn-sm btn-outline-purdy">Reservar</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Reservas temporales activas (INV-002) -->
+            <div class="card">
+              <div class="card-header fw-semibold">Reservas Temporales de Stock Ligadas a Proformas</div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Proforma</th>
+                      <th>Código OEM</th>
+                      <th>Sucursal</th>
+                      <th class="text-center">Cant. Reservada</th>
+                      <th>Asesor</th>
+                      <th>Vigencia de Reserva</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono fw-semibold">PRF-2026-0418</td>
+                      <td class="mono">48068-0K041</td>
+                      <td>La Uruca</td>
+                      <td class="text-center">1</td>
+                      <td>Carlos Mendoza</td>
+                      <td>Expira hoy 17:30</td>
+                      <td><span class="badge badge-transito">Reservado</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono fw-semibold">PRF-2026-0419</td>
+                      <td class="mono">13568-09041</td>
+                      <td>CEDI Central</td>
+                      <td class="text-center">2</td>
+                      <td>Andrea Solís</td>
+                      <td>Expira hoy 18:00</td>
+                      <td><span class="badge badge-transito">Reservado</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Traslados y Ajustes de Bodega (INV-003, INV-004) -->
+          <div class="tab-pane fade" id="pane-traslados" role="tabpanel">
+            <div class="card mb-3">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Solicitudes de Traslado Interno entre Bodegas</span>
+                <button class="btn btn-purdy btn-sm" data-bs-toggle="modal" data-bs-target="#modalTraslado">
+                  <i class="bi bi-plus-lg me-1"></i>Nueva Solicitud de Traslado
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Orden</th>
+                      <th>Código OEM</th>
+                      <th>Origen</th>
+                      <th>Destino</th>
+                      <th class="text-center">Cantidad</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono fw-semibold">TR-2026-089</td>
+                      <td class="mono">48655-0K060</td>
+                      <td>CEDI Central (Alajuela)</td>
+                      <td>Ciudad Toyota (La Uruca)</td>
+                      <td class="text-center">2</td>
+                      <td><span class="badge badge-transito">En tránsito</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono fw-semibold">TR-2026-088</td>
+                      <td class="mono">04465-0K360</td>
+                      <td>CEDI Central (Alajuela)</td>
+                      <td>Sucursal San Carlos</td>
+                      <td class="text-center">4</td>
+                      <td><span class="badge badge-stock">Recibido</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Historial Reciente de Ajustes de Inventario</span>
+                <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#modalAjusteStock">
+                  <i class="bi bi-sliders me-1"></i>Registrar Ajuste
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Código OEM</th>
+                      <th>Tipo de Ajuste</th>
+                      <th class="text-center">Diferencia</th>
+                      <th>Responsable</th>
+                      <th>Justificación</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>01/12/2026 09:40</td>
+                      <td class="mono">87139-0K060</td>
+                      <td><span class="badge badge-alerta">Daño físico</span></td>
+                      <td class="text-center fw-semibold text-danger">-1</td>
+                      <td>Marco Vargas (Bodega)</td>
+                      <td>Empaque perforado durante descarga en andén 2</td>
+                    </tr>
+                    <tr>
+                      <td>30/11/2026 15:12</td>
+                      <td class="mono">43330-09510</td>
+                      <td><span class="badge badge-stock">Devolución cliente</span></td>
+                      <td class="text-center fw-semibold text-success">+1</td>
+                      <td>Marco Vargas (Bodega)</td>
+                      <td>Reingreso verificado en caja original sellada</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Configuracion de Reglas de Kits (KIT-002) -->
+          <div class="tab-pane fade" id="pane-reglas-kits" role="tabpanel">
+            <div class="card">
+              <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold">Reglas Técnicas de Asociación de Kits (Administrador)</span>
+                <button class="btn btn-purdy btn-sm" data-bs-toggle="modal" data-bs-target="#modalNuevaReglaKit">
+                  <i class="bi bi-plus-lg me-1"></i>Crear Regla de Kit
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Nombre del Kit</th>
+                      <th>Pieza Disparadora (OEM)</th>
+                      <th>Componentes Asociados</th>
+                      <th class="text-center">Descuento</th>
+                      <th>Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="fw-semibold">Kit Suspensión Delantera Hilux</td>
+                      <td class="mono">48068-0K041</td>
+                      <td class="mono">43330-09510, 48655-0K060</td>
+                      <td class="text-center">8 %</td>
+                      <td><span class="badge badge-stock">Activo</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Kit Distribución GD-6 / KD</td>
+                      <td class="mono">13568-09041</td>
+                      <td class="mono">13505-0L010, 13540-0L010</td>
+                      <td class="text-center">10 %</td>
+                      <td><span class="badge badge-stock">Activo</span></td>
+                    </tr>
+                    <tr>
+                      <td class="fw-semibold">Kit Frenos Delanteros RAV4 (Campaña)</td>
+                      <td class="mono">04465-42190</td>
+                      <td class="mono">43512-42100</td>
+                      <td class="text-center">5 %</td>
+                      <td><span class="badge badge-neutro">Inactivo</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Solicitar Traslado (INV-003) -->
+  <div class="modal fade" id="modalTraslado" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">Solicitar Traslado Interno</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Código OEM</label>
+            <input type="text" class="form-control form-control-sm mono" value="48655-0K060">
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Bodega origen</label>
+              <select class="form-select form-select-sm">
+                <option selected>CEDI Central (Alajuela)</option>
+                <option>Ciudad Toyota (La Uruca)</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold">Sucursal destino</label>
+              <select class="form-select form-select-sm">
+                <option selected>Ciudad Toyota (La Uruca)</option>
+                <option>Curridabat</option>
+                <option>San Carlos</option>
+                <option>Liberia</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-0">
+            <label class="form-label small fw-semibold">Cantidad solicitada</label>
+            <input type="number" class="form-control form-control-sm" value="2" min="1">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-purdy" data-bs-dismiss="modal">Enviar Solicitud</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ajuste de Inventario (INV-004) -->
+  <div class="modal fade" id="modalAjusteStock" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">Registrar Ajuste de Stock</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-2 mb-3">
+            <div class="col-7">
+              <label class="form-label small fw-semibold">Código OEM</label>
+              <input type="text" class="form-control form-control-sm mono" placeholder="Ej. 48068-0K041">
+            </div>
+            <div class="col-5">
+              <label class="form-label small fw-semibold">Cantidad (+/-)</label>
+              <input type="number" class="form-control form-control-sm" value="-1">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Motivo del ajuste</label>
+            <select class="form-select form-select-sm">
+              <option>Daño físico en bodega</option>
+              <option>Merma / faltante en conteo</option>
+              <option>Devolución verificada de cliente</option>
+            </select>
+          </div>
+          <div class="mb-0">
+            <label class="form-label small fw-semibold">Observación de respaldo</label>
+            <textarea class="form-control form-control-sm" rows="2" placeholder="Detalle el motivo para registro en bitácora..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-purdy" data-bs-dismiss="modal">Registrar Ajuste</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nueva Regla de Kit (KIT-002) -->
+  <div class="modal fade" id="modalNuevaReglaKit" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">Nueva Regla de Kit Preventivo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Nombre del paquete</label>
+            <input type="text" class="form-control form-control-sm" placeholder="Ej. Kit Clutch Completo Hilux">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Código OEM disparador</label>
+            <input type="text" class="form-control form-control-sm mono" placeholder="Ej. 31250-0K205">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Códigos complementarios (mínimo 2 piezas)</label>
+            <input type="text" class="form-control form-control-sm mono" placeholder="Ej. 31210-0K071, 31230-0K020">
+          </div>
+          <div class="mb-0">
+            <label class="form-label small fw-semibold">Porcentaje de descuento (%)</label>
+            <input type="number" class="form-control form-control-sm" value="8" min="0" max="30">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-purdy" data-bs-dismiss="modal">Guardar Regla</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

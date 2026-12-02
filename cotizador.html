@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotizador y Caja | CITEP - Purdy Motor S.A.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Barra lateral -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-title">CITEP <span class="sidebar-brand-accent">Purdy</span></div>
+        <div class="small text-secondary">Gerencia de Repuestos</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="catalogo.html" class="nav-link">
+          <i class="bi bi-search"></i>Catálogo y VIN
+        </a>
+        <a href="kits_inventario.html" class="nav-link">
+          <i class="bi bi-tools"></i>Kits e Inventario
+        </a>
+        <a href="cotizador.html" class="nav-link active">
+          <i class="bi bi-file-earmark-pdf"></i>Cotizador y Caja
+        </a>
+        <a href="encomiendas.html" class="nav-link">
+          <i class="bi bi-truck"></i>Encomiendas y PWA
+        </a>
+        <a href="reportes.html" class="nav-link">
+          <i class="bi bi-bar-chart-line"></i>Reportes y Auditoría
+        </a>
+        <a href="usuarios.html" class="nav-link">
+          <i class="bi bi-shield-lock"></i>Usuarios y Roles
+        </a>
+        <hr class="border-secondary my-3">
+        <a href="rastreo.html" class="nav-link">
+          <i class="bi bi-box-seam"></i>Portal Público Cliente
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="fw-semibold text-white">Carlos Mendoza</div>
+        <div>Mostrador / Caja · La Uruca</div>
+        <a href="index.html" class="text-secondary d-inline-block mt-2">
+          <i class="bi bi-box-arrow-left me-1"></i>Cerrar sesión
+        </a>
+      </div>
+    </aside>
+
+    <!-- Area principal -->
+    <div class="main-area">
+      <header class="topbar d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+          <h1 class="page-title">Cotizador de Proformas y Lectura en Caja</h1>
+          <div class="small text-muted">Proformas con IVA (13 %), listas de precios diferenciadas, código QR firmado y validación en caja</div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="catalogo.html" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Agregar desde Catálogo
+          </a>
+          <button class="btn btn-purdy btn-sm" data-bs-toggle="modal" data-bs-target="#modalProformaPDF">
+            <i class="bi bi-file-earmark-pdf me-1"></i>Vista Previa PDF y QR
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <ul class="nav nav-tabs mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#pane-proforma" type="button" role="tab">
+              <i class="bi bi-receipt me-1"></i>Proforma Activa
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-historial" type="button" role="tab">
+              <i class="bi bi-clock-history me-1"></i>Historial, Re-Cotizar y Anular
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#pane-caja" type="button" role="tab">
+              <i class="bi bi-qr-code-scan me-1"></i>Escaneo QR en Caja (Cajero)
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- Tab 1: Proforma activa (COT-001, COT-005) -->
+          <div class="tab-pane fade show active" id="pane-proforma" role="tabpanel">
+            <div class="row g-3">
+              <div class="col-lg-8">
+                <div class="card mb-3">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Datos del Cliente y Lista de Precios</span>
+                    <span class="mono fw-semibold text-danger">PRF-2026-0418</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-2">
+                      <div class="col-md-5">
+                        <label class="form-label small fw-semibold text-muted">Cliente / Razón Social</label>
+                        <input type="text" class="form-control form-control-sm" value="Taller Mecánico El Progreso S.A.">
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label small fw-semibold text-muted">Cédula / Jurídica</label>
+                        <input type="text" class="form-control form-control-sm mono" value="3-101-684210">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted">Lista de precios aplicada</label>
+                        <select class="form-select form-select-sm">
+                          <option>Público General (0 % desc.)</option>
+                          <option selected>Taller Afiliado (-12 %)</option>
+                          <option>Flota Corporativa (-15 %)</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted">Placa / VIN</label>
+                        <input type="text" class="form-control form-control-sm mono" value="CL-294810 / MR0HA3CD5L0128491">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted">Correo de notificación</label>
+                        <input type="email" class="form-control form-control-sm" value="compras@tallerelprogreso.cr">
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label small fw-semibold text-muted">Modalidad de entrega</label>
+                        <select class="form-select form-select-sm">
+                          <option>Retiro en mostrador (La Uruca)</option>
+                          <option selected>Encomienda foránea (San Carlos)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-header fw-semibold">Detalle de Repuestos Cotizados</div>
+                  <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                      <thead>
+                        <tr>
+                          <th>Código OEM</th>
+                          <th>Descripción</th>
+                          <th class="text-center">Cant.</th>
+                          <th class="text-end">Precio Unit.</th>
+                          <th class="text-end">Subtotal</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="mono fw-semibold">48068-0K041</td>
+                          <td>
+                            Brazo de Control Inferior Derecho
+                            <div class="small text-muted">Stock reservado · La Uruca</div>
+                          </td>
+                          <td class="text-center">1</td>
+                          <td class="text-end mono">₡148,500</td>
+                          <td class="text-end mono fw-semibold">₡148,500</td>
+                        </tr>
+                        <tr>
+                          <td class="mono fw-semibold">43330-09510</td>
+                          <td>
+                            Rótula de Suspensión Inferior
+                            <div class="small text-muted">Agregado desde Kit Preventivo</div>
+                          </td>
+                          <td class="text-center">1</td>
+                          <td class="text-end mono">₡36,900</td>
+                          <td class="text-end mono fw-semibold">₡36,900</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Resumen financiero y emision QR -->
+              <div class="col-lg-4">
+                <div class="card">
+                  <div class="card-header fw-semibold">Resumen de Proforma</div>
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="text-muted">Subtotal bruto</span>
+                      <span class="mono">₡185,400</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2 text-success">
+                      <span>Descuento Taller Afiliado (12 %)</span>
+                      <span class="mono">-₡22,248</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                      <span class="text-muted">Base imponible</span>
+                      <span class="mono">₡163,152</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3">
+                      <span class="text-muted">IVA (13 %)</span>
+                      <span class="mono">₡21,210</span>
+                    </div>
+                    <div class="d-flex justify-content-between border-top pt-3 mb-3">
+                      <span class="fw-bold fs-6">Total a Pagar</span>
+                      <span class="mono fw-bold fs-5 text-danger">₡184,362</span>
+                    </div>
+
+                    <div class="alert alert-light border small mb-3">
+                      <i class="bi bi-lock text-success me-1"></i>
+                      Reserva temporal de inventario activa hasta hoy a las 17:30.
+                    </div>
+
+                    <div class="d-grid gap-2">
+                      <button class="btn btn-purdy" data-bs-toggle="modal" data-bs-target="#modalProformaPDF">
+                        <i class="bi bi-file-earmark-pdf me-1"></i>Generar PDF con QR Firmado
+                      </button>
+                      <button class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalAnularProforma">
+                        <i class="bi bi-x-circle me-1"></i>Anular Proforma y Liberar Stock
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Historial, Re-cotizacion y Anulacion (COT-003, COT-004) -->
+          <div class="tab-pane fade" id="pane-historial" role="tabpanel">
+            <div class="card">
+              <div class="card-header fw-semibold">Proformas Emitidas (Vigentes, Vencidas y Anuladas)</div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead>
+                    <tr>
+                      <th>Número</th>
+                      <th>Fecha</th>
+                      <th>Cliente</th>
+                      <th>Lista Precios</th>
+                      <th class="text-end">Total c/ IVA</th>
+                      <th>Estado</th>
+                      <th class="text-end">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono fw-semibold">PRF-2026-0418</td>
+                      <td>01/12/2026</td>
+                      <td>Taller Mecánico El Progreso S.A.</td>
+                      <td>Taller Afiliado</td>
+                      <td class="text-end mono fw-semibold">₡184,362</td>
+                      <td><span class="badge badge-stock">Vigente</span></td>
+                      <td class="text-end">
+                        <div class="btn-group btn-group-sm">
+                          <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#modalProformaPDF">PDF / QR</button>
+                          <button class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#modalAnularProforma">Anular</button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="mono fw-semibold">PRF-2026-0392</td>
+                      <td>24/11/2026</td>
+                      <td>Transportes del Norte Ltda.</td>
+                      <td>Flota Corporativa</td>
+                      <td class="text-end mono fw-semibold">₡312,900</td>
+                      <td><span class="badge badge-transito">Vencida</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-purdy">
+                          <i class="bi bi-arrow-clockwise me-1"></i>Re-cotizar en 1 clic
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="mono fw-semibold">PRF-2026-0385</td>
+                      <td>21/11/2026</td>
+                      <td>Luis Fernando Rojas</td>
+                      <td>Público General</td>
+                      <td class="text-end mono fw-semibold">₡54,240</td>
+                      <td><span class="badge badge-neutro">Anulada</span></td>
+                      <td class="text-end">
+                        <span class="small text-muted">Stock liberado</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Caja con Escaneo QR (COT-002) -->
+          <div class="tab-pane fade" id="pane-caja" role="tabpanel">
+            <div class="row g-3">
+              <div class="col-lg-5">
+                <div class="card">
+                  <div class="card-header fw-semibold">
+                    <i class="bi bi-upc-scan text-danger me-2"></i>Lector de Código QR de Proforma (Cajero)
+                  </div>
+                  <div class="card-body">
+                    <p class="small text-muted">
+                      Escanee el código QR impreso o digital de la proforma para cargar montos, cliente e impuestos sin digitación manual.
+                    </p>
+                    <div class="mb-3">
+                      <label class="form-label small fw-semibold">Código leído por escáner</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-qr-code"></i></span>
+                        <input type="text" class="form-control mono" value="PRF-2026-0418|SHA256:9F2A81C4">
+                        <button class="btn btn-dark" type="button">Cargar</button>
+                      </div>
+                    </div>
+                    <div class="alert alert-success small mb-0">
+                      <i class="bi bi-check-circle me-1"></i>
+                      Firma criptográfica verificada correctamente. Proforma válida y sin alteraciones.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-7">
+                <div class="card">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold">Liquidación Rápida en Caja</span>
+                    <span class="badge badge-stock">Carga en 1.4 s</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-2 small mb-3">
+                      <div class="col-sm-6"><strong>Proforma:</strong> <span class="mono">PRF-2026-0418</span></div>
+                      <div class="col-sm-6"><strong>Cliente:</strong> Taller Mecánico El Progreso S.A.</div>
+                      <div class="col-sm-6"><strong>Artículos:</strong> 2 líneas (Brazo control + Rótula)</div>
+                      <div class="col-sm-6"><strong>IVA 13 %:</strong> <span class="mono">₡21,210</span></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center p-3 bg-light border rounded mb-3">
+                      <span class="fw-semibold">Total exacto a facturar</span>
+                      <span class="mono fw-bold fs-4 text-danger">₡184,362</span>
+                    </div>
+                    <div class="row g-2 align-items-end">
+                      <div class="col-sm-6">
+                        <label class="form-label small fw-semibold text-muted">Medio de pago</label>
+                        <select class="form-select form-select-sm">
+                          <option selected>Tarjeta de crédito / débito</option>
+                          <option>Transferencia SINPE</option>
+                          <option>Efectivo</option>
+                          <option>Crédito Taller Afiliado</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-6 d-grid">
+                        <a href="encomiendas.html" class="btn btn-purdy btn-sm">
+                          <i class="bi bi-check2-all me-1"></i>Confirmar Pago y Enviar a Bodega
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Vista Previa PDF con QR Firmado (COT-001) -->
+  <div class="modal fade" id="modalProformaPDF" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">
+            <i class="bi bi-file-earmark-pdf text-danger me-2"></i>Vista Previa de Proforma · <span class="mono">PRF-2026-0418</span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="border rounded p-4 bg-white">
+            <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+              <div>
+                <div class="fw-bold fs-5">PURDY MOTOR S.A.</div>
+                <div class="small text-muted">Gerencia de Repuestos · Ciudad Toyota, La Uruca</div>
+                <div class="small text-muted">Cédula Jurídica: 3-101-002345 · Tel: 2519-7777</div>
+              </div>
+              <div class="text-end">
+                <div class="fw-bold text-danger mono">PROFORMA #PRF-2026-0418</div>
+                <div class="small text-muted">Fecha: 01/12/2026 · Válida por 48 h</div>
+              </div>
+            </div>
+
+            <div class="row small mb-3">
+              <div class="col-7">
+                <strong>Cliente:</strong> Taller Mecánico El Progreso S.A.<br>
+                <strong>Vehículo:</strong> Toyota Hilux 2.8 GD-6 (2020) · Placa <span class="mono">CL-294810</span>
+              </div>
+              <div class="col-5 text-end">
+                <div class="d-inline-block border rounded p-2 text-center bg-light">
+                  <i class="bi bi-qr-code" style="font-size: 46px;"></i>
+                  <div class="mono" style="font-size: 11px;">QR Firmado · Caja</div>
+                </div>
+              </div>
+            </div>
+
+            <table class="table table-sm table-bordered mb-3">
+              <thead>
+                <tr>
+                  <th>OEM</th>
+                  <th>Descripción</th>
+                  <th class="text-center">Cant.</th>
+                  <th class="text-end">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">48068-0K041</td><td>Brazo de Control Inferior Derecho</td><td class="text-center">1</td><td class="text-end mono">₡148,500</td></tr>
+                <tr><td class="mono">43330-09510</td><td>Rótula de Suspensión Inferior</td><td class="text-center">1</td><td class="text-end mono">₡36,900</td></tr>
+              </tbody>
+            </table>
+
+            <div class="text-end small">
+              <div>Descuento Taller Afiliado (12 %): <span class="mono">-₡22,248</span></div>
+              <div>IVA (13 %): <span class="mono">₡21,210</span></div>
+              <div class="fw-bold fs-6 mt-1">Total Final: <span class="mono text-danger">₡184,362</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-purdy" data-bs-dismiss="modal">
+            <i class="bi bi-download me-1"></i>Descargar PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Anular Proforma (COT-003) -->
+  <div class="modal fade" id="modalAnularProforma" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">Anular Proforma Vigente</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted">
+            Al anular la proforma <span class="mono fw-semibold">PRF-2026-0418</span>, las unidades reservadas volverán inmediatamente al stock disponible y el evento quedará registrado en la bitácora.
+          </p>
+          <label class="form-label small fw-semibold">Motivo de anulación</label>
+          <select class="form-select form-select-sm">
+            <option>Cliente desistió de la compra</option>
+            <option>Error en selección de pieza</option>
+            <option>Cambio de modalidad de pago</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Confirmar Anulación</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
